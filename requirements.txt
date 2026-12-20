@@ -1,0 +1,4 @@
+requests>=2.31
+edge-tts>=7.0
+pillow>=10.0
+pynacl>=1.5

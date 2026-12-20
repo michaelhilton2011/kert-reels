@@ -1,0 +1,61 @@
+name: Reels
+
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 7:00 AM El Salvador: borrador del día para cada cuenta
+  repository_dispatch:
+    types: [tg]            # botones y mensajes de Telegram (vía el Worker)
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: "Marca (teamkert, kertagents, kertwebs, kertsystems) o 'all'"
+        default: "all"
+
+env:
+    GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
+    GH_PAT: ${{ secrets.GH_PAT }}
+    MEDIA_REPO: ${{ github.repository }}
+    TG_TOKEN: ${{ secrets.TG_TOKEN }}
+    IG_TOKEN_TEAMKERT: ${{ secrets.IG_TOKEN_TEAMKERT }}
+    IG_TOKEN_KERTAGENTS: ${{ secrets.IG_TOKEN_KERTAGENTS }}
+    IG_TOKEN_KERTWEBS: ${{ secrets.IG_TOKEN_KERTWEBS }}
+    IG_TOKEN_KERTSYSTEMS: ${{ secrets.IG_TOKEN_KERTSYSTEMS }}
+
+permissions:
+  contents: write
+
+jobs:
+  daily:
+    if: github.event_name != 'repository_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [teamkert, kertagents, kertwebs, kertsystems]
+    concurrency:
+      group: reels-${{ matrix.brand }}
+      cancel-in-progress: false
+    steps:
+      - name: ¿Toca esta marca?
+        id: pick
+        run: |
+          B="${{ inputs.brand || 'all' }}"
+          if [ "$B" = "all" ] || [ "$B" = "${{ matrix.brand }}" ]; then echo "go=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/checkout@v4
+        if: steps.pick.outputs.go
+      - uses: ./.github/actions/setup
+        if: steps.pick.outputs.go
+      - if: steps.pick.outputs.go
+        run: python -m reels.run daily --brand ${{ matrix.brand }}
+
+
+  event:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: python -m reels.run event
+        env:
+          TG_UPDATE: ${{ toJson(github.event.client_payload.update) }}

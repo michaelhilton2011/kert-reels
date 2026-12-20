@@ -1,0 +1,23 @@
+name: Configurar bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      worker_url:
+        description: "URL del Worker de Cloudflare "
+        required: true
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python -m reels.setup_webhooks
+        env:
+          WORKER_URL: ${{ inputs.worker_url }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}

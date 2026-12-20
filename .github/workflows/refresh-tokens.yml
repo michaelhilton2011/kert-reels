@@ -1,0 +1,23 @@
+name: Renovar tokens de Instagram
+
+on:
+  schedule:
+    - cron: "0 15 1,15 * *"   # días 1 y 15 de cada mes
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pynacl
+      - env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          IG_TOKEN_TEAMKERT: ${{ secrets.IG_TOKEN_TEAMKERT }}
+          IG_TOKEN_KERTAGENTS: ${{ secrets.IG_TOKEN_KERTAGENTS }}
+          IG_TOKEN_KERTWEBS: ${{ secrets.IG_TOKEN_KERTWEBS }}
+          IG_TOKEN_KERTSYSTEMS: ${{ secrets.IG_TOKEN_KERTSYSTEMS }}
+        run: python -m reels.refresh_tokens

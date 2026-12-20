@@ -1,17 +1,17 @@
 {
   "date": "2026-12-19",
-  "status": "awaiting_feedback",
+  "status": "pending",
   "script": {
-    "topic": "Clientes frustrados esperando respuesta en WhatsApp",
+    "topic": "Ventas perdidas a medianoche por falta de respuesta",
     "lines": [
-      "¿Te pasa que llegan mensajes a cada rato y nadie contesta rápido?",
-      "Tus clientes quieren atención inmediata y terminan comprando en otro lado.",
-      "No tienes que estar pegado al teléfono para cerrar ventas todo el día.",
-      "KertAgents crea agentes de inteligencia artificial que atienden tus chats 24/7.",
-      "Responden al instante y se conectan directo con tu sistema de ventas.",
+      "¿Sabías que la mitad de tus clientes escribe de madrugada?",
+      "Si nadie responde al instante, ese dinero se va directo a la competencia.",
+      "No necesitas desvelarte para atender cada chat que llega.",
+      "KertAgents pone una inteligencia artificial a responder por ti todo el día.",
+      "Atiende tus redes sociales de inmediato y se conecta con tu CRM.",
       "Escríbenos por DM y te mostramos un agente en acción."
     ],
-    "caption": "Haz que cada mensaje se convierta en una venta real, sin descuidar tu tiempo libre. Automatiza tus canales con KertAgents y mantén tu negocio activo todo el día. 🚀🤖",
+    "caption": "No dejes que tus clientes esperen hasta mañana para comprar. Automatiza tus chats con KertAgents y recupera esas ventas nocturnas. 🌙🤖📈",
     "hashtags": [
       "#inteligenciaartificial",
       "#automatizacion",
@@ -22,8 +22,8 @@
       "#productividad"
     ]
   },
-  "file_id": "BAACAgEAAxkDAAMPaydh8GeEoto0QRmYHZup2dtBsaIAAkkNAAK5tzhFr_WNYFoahXs9BA",
-  "message_id": 15,
+  "file_id": "BAACAgEAAxkDAAMUaydjA3_FRHOvmpehaOgHoWmvQ6sAAkoNAAK5tzhF3sJGduiMo1Y9BA",
+  "message_id": 20,
   "prompt_ids": [
     12,
     16

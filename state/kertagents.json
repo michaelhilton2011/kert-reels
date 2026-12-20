@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "status": "pending",
+  "status": "awaiting_feedback",
   "script": {
     "topic": "Ventas perdidas a medianoche por falta de respuesta",
     "lines": [
@@ -26,6 +26,7 @@
   "message_id": 20,
   "prompt_ids": [
     12,
-    16
+    16,
+    21
   ]
 }

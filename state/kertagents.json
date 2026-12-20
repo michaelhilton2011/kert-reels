@@ -1,17 +1,17 @@
 {
   "date": "2026-12-19",
-  "status": "awaiting_feedback",
+  "status": "pending",
   "script": {
-    "topic": "Ventas perdidas por no contestar mensajes",
+    "topic": "Clientes frustrados esperando respuesta en WhatsApp",
     "lines": [
-      "¿Cuántas ventas pierdes cada vez que nadie responde a medianoche?",
-      "Tus clientes escriben buscando respuestas rápidas y se van con la competencia.",
-      "Un equipo humano no puede estar disponible todos los días del año.",
-      "KertAgents crea agentes de inteligencia artificial que contestan tus chats 24/7.",
-      "Se conectan con tu CRM para automatizar cada conversación sin errores.",
+      "¿Te pasa que llegan mensajes a cada rato y nadie contesta rápido?",
+      "Tus clientes quieren atención inmediata y terminan comprando en otro lado.",
+      "No tienes que estar pegado al teléfono para cerrar ventas todo el día.",
+      "KertAgents crea agentes de inteligencia artificial que atienden tus chats 24/7.",
+      "Responden al instante y se conectan directo con tu sistema de ventas.",
       "Escríbenos por DM y te mostramos un agente en acción."
     ],
-    "caption": "No dejes que tus clientes esperen hasta el día siguiente. Automatiza tus canales con KertAgents y mantén tu negocio vendiendo todo el día. 🚀🤖",
+    "caption": "Haz que cada mensaje se convierta en una venta real, sin descuidar tu tiempo libre. Automatiza tus canales con KertAgents y mantén tu negocio activo todo el día. 🚀🤖",
     "hashtags": [
       "#inteligenciaartificial",
       "#automatizacion",
@@ -22,8 +22,8 @@
       "#productividad"
     ]
   },
-  "file_id": "BAACAgEAAxkDAAMLaydgiGF2tdCRn6wog3GXKkCX48EAAkUNAAK5tzhF3x8J6q0JmPU9BA",
-  "message_id": 11,
+  "file_id": "BAACAgEAAxkDAAMPaydh8GeEoto0QRmYHZup2dtBsaIAAkkNAAK5tzhFr_WNYFoahXs9BA",
+  "message_id": 15,
   "prompt_ids": [
     12
   ]

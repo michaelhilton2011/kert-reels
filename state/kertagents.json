@@ -1,29 +1,116 @@
 {
-  "date": "2026-12-19",
-  "status": "awaiting_feedback",
+  "date": "2026-12-20",
+  "status": "pending",
   "script": {
-    "topic": "Ventas perdidas a medianoche por falta de respuesta",
-    "lines": [
-      "¿Sabías que la mitad de tus clientes escribe de madrugada?",
-      "Si nadie responde al instante, ese dinero se va directo a la competencia.",
-      "No necesitas desvelarte para atender cada chat que llega.",
-      "KertAgents pone una inteligencia artificial a responder por ti todo el día.",
-      "Atiende tus redes sociales de inmediato y se conecta con tu CRM.",
-      "Escríbenos por DM y te mostramos un agente en acción."
+    "topic": "Ventas perdidas por responder tarde",
+    "scenes": [
+      {
+        "type": "photo",
+        "query": "smartphone on nightstand at night dark room moody lighting",
+        "clock": "2:47",
+        "big": "y alguien quiere comprar",
+        "narration": "Son las dos de la mañana y tu *negocio* sigue abierto en la mente del *cliente*."
+      },
+      {
+        "type": "chat",
+        "contact": "Clínica Dental Sonrisa",
+        "messages": [
+          {
+            "from": "client",
+            "text": "Hola, ¿tienen cita mañana a las diez?"
+          },
+          {
+            "from": "business",
+            "text": "Hola. Nuestro horario es de lunes a viernes."
+          },
+          {
+            "from": "client",
+            "text": "Ah, entiendo. Ya conseguí en otro lado. Gracias."
+          }
+        ],
+        "narration": "Responder tarde significa regalarle esa *venta* a tu *competencia*."
+      },
+      {
+        "type": "title",
+        "text": "El problema no es que no quieran comprar.",
+        "accent_text": "Es la espera.",
+        "narration": "El problema no es que no quieran comprar, es la *espera* que los hace *huir*."
+      },
+      {
+        "type": "dashboard",
+        "panel_title": "KertAgents Live Feed",
+        "kpis": [
+          [
+            "100%",
+            "Atendido"
+          ],
+          [
+            "0s",
+            "Espera"
+          ],
+          [
+            "24/7",
+            "Activo"
+          ]
+        ],
+        "rows": [
+          [
+            "WhatsApp",
+            "Cita agendada para mañana"
+          ],
+          [
+            "Instagram",
+            "Catálogo enviado al cliente"
+          ],
+          [
+            "WhatsApp",
+            "Reserva confirmada con éxito"
+          ],
+          [
+            "Instagram",
+            "Pregunta sobre precios respondida"
+          ]
+        ],
+        "narration": "Un agente de inteligencia artificial atiende al *instante* en cada *canal*."
+      },
+      {
+        "type": "services",
+        "heading": "Ideal para tu sector",
+        "items": [
+          "Restaurantes",
+          "Clínicas",
+          "Tiendas",
+          "Talleres",
+          "Inmobiliarias",
+          "Servicios"
+        ],
+        "narration": "Sin importar el *giro*, tu negocio responde solo y sin *descanso*."
+      },
+      {
+        "type": "profile",
+        "bio": "Agentes IA que manejan tu negocio 24/7.",
+        "dm_text": "Quiero ver cómo funciona",
+        "dm": "¡Hola! Claro, aquí tienes un ejemplo en vivo.",
+        "narration": "No dejes que los clientes se vayan. Automatiza tus *mensajes* hoy *mismo*."
+      },
+      {
+        "type": "cta",
+        "button": "Escríbenos por DM",
+        "narration": "Escríbenos por DM y te mostramos un agente en acción."
+      }
     ],
-    "caption": "No dejes que tus clientes esperen hasta mañana para comprar. Automatiza tus chats con KertAgents y recupera esas ventas nocturnas. 🌙🤖📈",
+    "caption": "¿Cuántos mensajes sin responder tienes ahora mismo? Deja que un agente de IA atienda a tus clientes al instante, día y noche. Escríbenos por DM y te mostramos un agente en acción. 🤖💬",
     "hashtags": [
       "#inteligenciaartificial",
       "#automatizacion",
       "#ventasporwhatsapp",
-      "#negociosdigitales",
+      "#negociosinteligentes",
       "#atencionalcliente",
-      "#emprendedores",
-      "#productividad"
+      "#emprendedores"
     ]
   },
-  "file_id": "BAACAgEAAxkDAAMUaydjA3_FRHOvmpehaOgHoWmvQ6sAAkoNAAK5tzhF3sJGduiMo1Y9BA",
-  "message_id": 20,
+  "file_id": "BAACAgEAAxkDAAMYayhLOPpQ2WPwmEVX_Kh0Mz6vW4wAAoQJAAJ7LEBF5rfmrDhyzbg9BA",
+  "message_id": 24,
   "prompt_ids": [
     12,
     16,

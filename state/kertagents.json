@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "status": "pending",
+  "status": "skipped",
   "script": {
     "topic": "Ventas perdidas por responder tarde",
     "scenes": [

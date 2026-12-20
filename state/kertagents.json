@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "status": "pending",
+  "status": "awaiting_feedback",
   "script": {
     "topic": "Ventas perdidas por responder tarde",
     "scenes": [
@@ -114,6 +114,7 @@
   "prompt_ids": [
     12,
     16,
-    21
+    21,
+    25
   ]
 }

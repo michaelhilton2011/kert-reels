@@ -22,6 +22,10 @@ el borrador de cada cuenta con botones: ✅ Publicar, ✏️ Pedir cambios, 🔁
 | `IG_TOKEN_*` (mismos sufijos) | App de Meta → API de Instagram con inicio de sesión con Instagram → Generar token |
 | `GH_PAT` | Token fine-grained de GitHub solo para este repo: Contents y Secrets en "Read and write" |
 
+## Activar
+En `config.json` cambia `"active": false` a `true`. Mientras esté en `false` no sale el reel diario automático,
+pero el bot sí responde (puedes probar con `/nuevo <cuenta>`).
+
 ## Ajustes
 - Marcas, voz, color y enfoque: `brands.json`.
 - Diseño del video: `reels/generate.py`.

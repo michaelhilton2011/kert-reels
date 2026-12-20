@@ -1,4 +1,5 @@
 {
+  "active": false,
   "owner_chat_id": "",
   "worker_url": "https://kert-reels.michaelhiltonceo.workers.dev",
   "cloudflare_account_id": "5ef2d6abd66ed258a58fa69a5f23454a",

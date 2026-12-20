@@ -245,6 +245,9 @@ def main():
         raise SystemExit("Faltan los secretos OWNER_CHAT_ID o TG_TOKEN")
     brands = load_brands()
     if args.mode == "daily":
+        if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not CONFIG.get("active"):
+            log("Reels diarios en pausa (config.json: active=false)")
+            return
         br = Brand(args.brand, brands[args.brand])
         if br.st.get("date") == today() and br.st.get("status") != "skipped":
             log("Ya hay reel de hoy para esta marca")

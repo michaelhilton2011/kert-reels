@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "status": "pending",
+  "status": "awaiting_feedback",
   "script": {
     "topic": "Clientes frustrados esperando respuesta en WhatsApp",
     "lines": [
@@ -25,6 +25,7 @@
   "file_id": "BAACAgEAAxkDAAMPaydh8GeEoto0QRmYHZup2dtBsaIAAkkNAAK5tzhFr_WNYFoahXs9BA",
   "message_id": 15,
   "prompt_ids": [
-    12
+    12,
+    16
   ]
 }

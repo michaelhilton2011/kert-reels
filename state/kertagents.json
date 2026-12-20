@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "status": "pending",
+  "status": "awaiting_feedback",
   "script": {
     "topic": "Ventas perdidas por no contestar mensajes",
     "lines": [
@@ -23,5 +23,8 @@
     ]
   },
   "file_id": "BAACAgEAAxkDAAMLaydgiGF2tdCRn6wog3GXKkCX48EAAkUNAAK5tzhF3x8J6q0JmPU9BA",
-  "message_id": 11
+  "message_id": 11,
+  "prompt_ids": [
+    12
+  ]
 }

@@ -1,40 +1,40 @@
 {
   "date": "2026-12-20",
-  "status": "awaiting_feedback",
+  "status": "pending",
   "script": {
     "topic": "Ventas perdidas por responder tarde",
     "scenes": [
       {
         "type": "photo",
-        "query": "smartphone on nightstand at night dark room moody lighting",
-        "clock": "2:47",
-        "big": "y alguien quiere comprar",
-        "narration": "Son las dos de la mañana y tu *negocio* sigue abierto en la mente del *cliente*."
+        "query": "smartphone on dark nightstand neon light moody",
+        "clock": "3:15",
+        "big": "dormido",
+        "narration": "Son las tres de la mañana y tu *negocio* está perdiendo *dinero*."
       },
       {
         "type": "chat",
-        "contact": "Clínica Dental Sonrisa",
+        "contact": "Taller Mecánico",
         "messages": [
           {
             "from": "client",
-            "text": "Hola, ¿tienen cita mañana a las diez?"
+            "text": "¿Tienen espacio hoy para revisión?"
           },
           {
             "from": "business",
-            "text": "Hola. Nuestro horario es de lunes a viernes."
+            "text": "Hola. Abrimos a las ocho de la mañana."
           },
           {
             "from": "client",
-            "text": "Ah, entiendo. Ya conseguí en otro lado. Gracias."
+            "text": "Ok, gracias. Ya lo llevé a otro lado."
           }
         ],
-        "narration": "Responder tarde significa regalarle esa *venta* a tu *competencia*."
+        "narration": "Responder tarde significa regalarle esa *venta* a la *competencia*."
       },
       {
         "type": "title",
         "text": "El problema no es que no quieran comprar.",
         "accent_text": "Es la espera.",
-        "narration": "El problema no es que no quieran comprar, es la *espera* que los hace *huir*."
+        "narration": "El cliente no quiere esperar horas para recibir una *respuesta*."
       },
       {
         "type": "dashboard",
@@ -56,7 +56,7 @@
         "rows": [
           [
             "WhatsApp",
-            "Cita agendada para mañana"
+            "Cita agendada para hoy"
           ],
           [
             "Instagram",
@@ -64,11 +64,11 @@
           ],
           [
             "WhatsApp",
-            "Reserva confirmada con éxito"
+            "Reserva confirmada"
           ],
           [
             "Instagram",
-            "Pregunta sobre precios respondida"
+            "Pregunta de precios respondida"
           ]
         ],
         "narration": "Un agente de inteligencia artificial atiende al *instante* en cada *canal*."
@@ -103,14 +103,15 @@
     "hashtags": [
       "#inteligenciaartificial",
       "#automatizacion",
-      "#ventasporwhatsapp",
-      "#negociosinteligentes",
-      "#atencionalcliente",
-      "#emprendedores"
+      "#ventas",
+      "#whatsappbusiness",
+      "#negocios",
+      "#emprendedores",
+      "#atencionalcliente"
     ]
   },
-  "file_id": "BAACAgEAAxkDAAMYayhLOPpQ2WPwmEVX_Kh0Mz6vW4wAAoQJAAJ7LEBF5rfmrDhyzbg9BA",
-  "message_id": 24,
+  "file_id": "BAACAgEAAxkDAAMcayhcaWY5o9LWg17AGMt7aHnQcG4AApgJAAJ7LEBFlZwfNteF-NU9BA",
+  "message_id": 28,
   "prompt_ids": [
     12,
     16,

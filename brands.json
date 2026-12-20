@@ -7,7 +7,9 @@
     "accent": "#E50914",
     "about": "Team Kert es la marca madre de tres soluciones digitales para negocios: KertAgents (agentes de IA que atienden WhatsApp, Instagram y más 24/7 conectados al CRM), KertWebs (sitios web profesionales en un subdominio gratis tipo tunegocio.itskert.com, sin pagar dominio ni hosting) y KertSystems (cualquier sistema a la medida que una empresa necesite).",
     "goal": "Generar hype por las tres submarcas. Cada día rota el foco: un día KertAgents, otro KertWebs, otro KertSystems, y a veces los tres juntos. Invita a seguir la cuenta de la submarca.",
-    "cta": "Síguenos y escríbenos por DM."
+    "cta": "Escríbenos por DM.",
+    "key": "teamkert",
+    "tagline": "Sitios web + agentes de IA + sistemas"
   },
   "kertagents": {
     "name": "KertAgents",
@@ -17,7 +19,9 @@
     "accent": "#E50914",
     "about": "KertAgents crea agentes de inteligencia artificial que contestan WhatsApp, Instagram y otros canales por el negocio, 24/7, y se integran con el CRM. Lema: agentes que manejan tu negocio 24/7.",
     "goal": "Mostrar dolores reales de negocios (mensajes sin responder, ventas perdidas de noche, equipo saturado) y cómo un agente de IA los resuelve.",
-    "cta": "Escríbenos por DM y te mostramos un agente en acción."
+    "cta": "Escríbenos por DM y te mostramos un agente en acción.",
+    "key": "kertagents",
+    "tagline": "Agentes de IA que atienden tu negocio 24/7"
   },
   "kertwebs": {
     "name": "KertWebs",
@@ -27,7 +31,9 @@
     "accent": "#E50914",
     "about": "KertWebs hace páginas web profesionales para negocios y las publica en un subdominio gratis (por ejemplo tunegocio.itskert.com), así el cliente no paga dominio ni hosting.",
     "goal": "Convencer a negocios sin página web (o con una mala) de que tener una web profesional es fácil y barato, y quitar el miedo al costo de dominio y hosting.",
-    "cta": "Mándanos DM y arrancamos tu web."
+    "cta": "Mándanos DM y arrancamos tu web.",
+    "key": "kertwebs",
+    "tagline": "Tu página web profesional, sin pagar dominio ni hosting"
   },
   "kertsystems": {
     "name": "KertSystems",
@@ -37,6 +43,8 @@
     "accent": "#E50914",
     "about": "KertSystems desarrolla cualquier sistema a la medida para empresas: inventarios, reservas, facturación, paneles, apps internas, automatizaciones. Lema: cualquier sistema que se te ocurra.",
     "goal": "Mostrar ejemplos concretos de procesos que las empresas hacen a mano o en Excel y que un sistema a la medida resuelve.",
-    "cta": "Cuéntanos tu idea por DM."
+    "cta": "Cuéntanos tu idea por DM.",
+    "key": "kertsystems",
+    "tagline": "Cualquier sistema que se te ocurra"
   }
 }

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Pop; src: url("../../assets/Poppins-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: Pop; src: url("../../assets/Poppins-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: Pop; src: url("../../assets/Poppins-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: Pop; src: url("../../assets/Poppins-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: Serif; src: url("../../assets/PlayfairDisplay-Italic.ttf"); font-style: italic; }
+:root { --acc: #E8113C; --dark: #0e090b; --dark2: #1a1014; --light: #fbf0f4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: Pop, sans-serif; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+.scene.dark { background: var(--dark); color: #fff; }
+.scene.light { background: var(--light); color: #1b1216; }
+.abs { position: absolute; }
+.acc { color: var(--acc); }
+.serif { font-family: Serif; font-style: italic; font-weight: 400; }
+/* foto */
+.photo { position: absolute; inset: -4%; background-size: cover; background-position: center; will-change: transform; }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,5,6,.55) 0%, rgba(8,5,6,0) 28%, rgba(8,5,6,0) 52%, rgba(8,5,6,.85) 100%); }
+.grain { position: absolute; inset: 0; opacity: .06; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+.clock { left: 0; right: 0; top: 250px; text-align: center; font-weight: 800; font-size: 300px; letter-spacing: -12px; line-height: 1; text-shadow: 0 10px 60px rgba(0,0,0,.5); }
+.clock small { display: block; font-size: 46px; letter-spacing: 18px; font-weight: 500; opacity: .75; margin-top: 18px; }
+.ptitle { left: 0; right: 0; top: 300px; text-align: center; font-weight: 700; font-size: 104px; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+.ptitle .br { color: var(--acc); font-weight: 600; }
+.pbig { left: 0; right: 0; top: 330px; text-align: center; font-size: 170px; color: #f4ece6; text-shadow: 0 8px 50px rgba(0,0,0,.7); }
+.psub { left: 0; right: 0; top: 540px; text-align: center; font-size: 56px; font-weight: 600; color: rgba(255,255,255,.75); }
+.badge { left: 90px; bottom: 560px; font-size: 32px; font-weight: 600; color: #fff; background: rgba(0,0,0,.45); padding: 14px 26px; border-radius: 40px; backdrop-filter: blur(8px); }
+.badge i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--acc); margin-right: 14px; box-shadow: 0 0 18px var(--acc); }
+/* chat */
+.chat-head { left: 0; right: 0; top: 0; height: 250px; background: #1c1317; display: flex; align-items: flex-end; padding: 0 54px 44px; gap: 30px; }
+.avatar { width: 104px; height: 104px; border-radius: 50%; background: linear-gradient(135deg,#6b4b3e,#2c201c); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 46px; color: #f0e4dc; flex: none; }
+.chat-name { font-weight: 700; font-size: 46px; }
+.chat-status { font-size: 30px; opacity: .55; margin-top: 4px; }
+.chat-status.on { color: var(--acc); opacity: 1; }
+.daypill { left: 50%; top: 330px; transform: translateX(-50%); background: #2a2025; color: rgba(255,255,255,.6); font-size: 28px; padding: 10px 28px; border-radius: 16px; }
+.msgs { left: 54px; right: 54px; top: 430px; display: flex; flex-direction: column; gap: 34px; }
+.msg { max-width: 78%; padding: 28px 34px 50px; border-radius: 28px; font-size: 42px; line-height: 1.3; position: relative; }
+.msg.in { background: #2b2227; align-self: flex-start; border-top-left-radius: 8px; }
+.msg.out { background: var(--acc); align-self: flex-end; border-top-right-radius: 8px; box-shadow: 0 16px 50px rgba(232,17,60,.35); }
+.msg .time { position: absolute; right: 26px; bottom: 12px; font-size: 24px; opacity: .6; }
+.ailabel { align-self: flex-end; font-size: 26px; color: var(--acc); font-weight: 600; margin-bottom: -24px; }
+.typing span { display: inline-block; width: 16px; height: 16px; margin: 0 5px; border-radius: 50%; background: rgba(255,255,255,.7); }
+/* stat */
+.glow { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(circle, rgba(232,17,60,.35), rgba(232,17,60,0) 65%); left: -10px; top: 240px; }
+.ring { left: 240px; top: 470px; width: 600px; height: 600px; }
+.statbig { left: 0; right: 0; top: 1110px; text-align: center; font-weight: 800; font-size: 190px; line-height: 1; }
+.statbig .serif { color: var(--acc); font-size: 170px; margin-left: 6px; }
+.statlbl { left: 120px; right: 120px; top: 1330px; text-align: center; font-weight: 600; font-size: 44px; opacity: .8; }
+/* logo */
+.logo { border-radius: 50%; background: radial-gradient(circle at 50% 40%, #2a0a12, #120509); border: 6px solid var(--acc); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 80px rgba(232,17,60,.45); overflow: hidden; }
+.logo img { width: 70%; height: 70%; object-fit: contain; }
+.logo .k { color: var(--acc); font-weight: 800; }
+/* light */
+.pinkglow { position: absolute; width: 1200px; height: 1200px; border-radius: 50%; background: radial-gradient(circle, rgba(244,150,180,.55), rgba(251,240,244,0) 62%); }
+.headline { left: 70px; right: 70px; text-align: center; font-weight: 800; font-size: 120px; line-height: 1.05; letter-spacing: -3px; }
+.headline .serif { color: var(--acc); font-size: 128px; letter-spacing: 0; font-weight: 400; }
+.svc-title { left: 90px; top: 250px; font-weight: 800; font-size: 74px; letter-spacing: -2px; }
+.card { background: #fff; border-radius: 30px; box-shadow: 0 24px 60px rgba(120,20,50,.16); padding: 26px; width: 260px; }
+.card .ttl { font-weight: 700; font-size: 34px; margin-top: 16px; }
+.card .ttl b { color: var(--acc); }
+.bar { height: 16px; border-radius: 8px; background: #f1e4e9; margin-top: 10px; }
+.bar.r { background: var(--acc); }
+svg.lines { position: absolute; inset: 0; }
+/* perfil */
+.pcard { left: 80px; right: 80px; top: 560px; background: #fff; border-radius: 40px; box-shadow: 0 30px 80px rgba(120,20,50,.18); padding: 50px; }
+.prow { display: flex; align-items: center; gap: 34px; }
+.pname { font-weight: 700; font-size: 52px; }
+.phandle { font-size: 32px; color: #9a8a90; }
+.pbio { font-size: 34px; color: #4a3d42; margin: 36px 0 40px; line-height: 1.35; }
+.pbtn { border-radius: 26px; text-align: center; font-weight: 700; font-size: 38px; padding: 26px; }
+.cbox { left: 80px; right: 80px; top: 1180px; height: 110px; background: #fff; border-radius: 55px; box-shadow: 0 16px 50px rgba(120,20,50,.14); display: flex; align-items: center; padding: 0 30px 0 44px; font-weight: 700; font-size: 40px; justify-content: space-between; }
+.send { width: 74px; height: 74px; border-radius: 50%; background: var(--acc); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+.notif { left: 60px; right: 60px; top: 120px; background: #2a1e23; color: #fff; border-radius: 30px; padding: 30px 36px; display: flex; gap: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.notif .t1 { font-size: 28px; font-weight: 700; }
+.notif .t2 { font-size: 30px; opacity: .85; margin-top: 6px; }
+/* cta */
+.cta-handle { left: 0; right: 0; top: 1060px; text-align: center; font-weight: 700; font-size: 64px; }
+.cta-tag { left: 100px; right: 100px; top: 1150px; line-height: 1.3; text-align: center; font-size: 38px; opacity: .7; }
+.cta-btn { left: 150px; right: 150px; top: 1330px; text-align: center; background: var(--acc); border-radius: 80px; padding: 40px; font-weight: 700; font-size: 62px; box-shadow: 0 20px 80px rgba(232,17,60,.55); }
+.disclaimer { left: 0; right: 0; bottom: 120px; text-align: center; font-size: 24px; opacity: .4; }
+/* web y sistemas */
+.browser { left: 90px; right: 90px; top: 260px; height: 1080px; background: #fff; border-radius: 34px; overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,.35); color: #1b1216; }
+.bbar { height: 90px; background: #f3e9ed; display: flex; align-items: center; gap: 14px; padding: 0 30px; }
+.dot { width: 20px; height: 20px; border-radius: 50%; background: #d7c4cb; }
+.url { flex: 1; margin-left: 20px; height: 56px; border-radius: 28px; background: #fff; display: flex; align-items: center; padding: 0 28px; font-size: 28px; font-weight: 600; color: #4a3d42; }
+.hero { height: 520px; background-size: cover; background-position: center; position: relative; }
+.hero .h1 { position: absolute; left: 50px; right: 50px; bottom: 50px; color: #fff; font-weight: 800; font-size: 68px; line-height: 1.05; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+.webbtns { display: flex; gap: 24px; padding: 44px 50px; }
+.webbtn { flex: 1; text-align: center; padding: 28px; border-radius: 24px; font-weight: 700; font-size: 32px; }
+.panel { left: 60px; right: 60px; top: 230px; height: 1150px; background: #1d1418; border-radius: 34px; padding: 44px; box-shadow: 0 30px 90px rgba(0,0,0,.4); }
+.kpis { display: flex; gap: 24px; }
+.kpi { flex: 1; background: #2a1f24; border-radius: 24px; padding: 28px; }
+.kpi .v { font-weight: 800; font-size: 60px; }
+.kpi .l { font-size: 26px; opacity: .6; }
+.chart { display: flex; align-items: flex-end; gap: 22px; height: 380px; margin-top: 44px; padding: 0 10px; border-bottom: 2px solid #3a2c32; }
+.col { flex: 1; background: linear-gradient(180deg, var(--acc), #7a0a22); border-radius: 12px 12px 0 0; }
+.row { display: flex; justify-content: space-between; font-size: 30px; padding: 22px 6px; border-bottom: 1px solid #33262c; }
+.pill { font-size: 24px; padding: 6px 18px; border-radius: 20px; background: rgba(232,17,60,.18); color: #ff5b7d; font-weight: 600; }
+/* subtítulos */
+#cap { position: absolute; left: 80px; right: 80px; top: 1420px; font-weight: 700; font-size: 58px; line-height: 1.25; text-align: center; z-index: 50; text-shadow: 0 4px 24px rgba(0,0,0,.65); }
+#cap.onlight { color: #1b1216; text-shadow: none; }
+#cap.ondark { color: #fff; }
+#cap .w { display: inline-block; }
+#cap.low { top: 1610px; }
+#cap .hl { color: var(--acc); }
+#fade { position: absolute; inset: 0; background: #000; pointer-events: none; z-index: 60; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="cap"></div>
+<div id="fade"></div>
+<script>
+const S = window.STORY;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const back = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const stage = document.getElementById("stage");
+document.documentElement.style.setProperty("--acc", S.accent || "#E8113C");
+
+function logoHTML(size) {
+  const inner = S.logo ? `<img src="${S.logo}">` : `<span class="k" style="font-size:${size * 0.5}px">${esc(S.initial || "K")}</span>`;
+  return `<div class="logo" style="width:${size}px;height:${size}px">${inner}</div>`;
+}
+// marca palabras con *asterisco* en rojo / serif
+function rich(s) { return esc(s).replace(/\*(.+?)\*/g, '<span class="acc">$1</span>'); }
+function headlineHTML(a, b) { return `${rich(a)}<br><span class="serif">${esc(b || "")}</span>`; }
+
+const builders = {
+  photo(sc, el) {
+    el.className = "scene dark";
+    el.innerHTML = `<div class="photo" style="background-image:url('${sc.image || ""}');${sc.image ? "" : "background:radial-gradient(circle at 30% 30%,#4a1220,#0e090b 70%)"}"></div><div class="shade"></div><div class="grain"></div>`
+      + (sc.clock ? `<div class="abs clock">${esc(sc.clock)}<small>${esc(sc.clock_sub || "A. M.")}</small></div>` : "")
+      + (sc.title ? `<div class="abs ptitle"><span class="br">[</span> ${esc(sc.title)} <span class="br">]</span></div>` : "")
+      + (sc.big ? `<div class="abs pbig serif">${esc(sc.big)}</div>` + (sc.sub ? `<div class="abs psub">${esc(sc.sub)}</div>` : "") : "")
+      + (sc.badge ? `<div class="abs badge"><i></i>${esc(sc.badge)}</div>` : "");
+    const ph = el.querySelector(".photo"), dir = sc.index % 2 ? -1 : 1;
+    const anims = [...el.querySelectorAll(".clock,.ptitle,.pbig,.psub,.badge")];
+    return lt => {
+      const p = lt / sc.dur;
+      ph.style.transform = `scale(${1.02 + 0.09 * p}) translate(${dir * 14 * p}px, ${-10 * p}px)`;
+      anims.forEach((a, i) => { const k = ease((lt - 0.15 - i * 0.18) / 0.5); a.style.opacity = k; a.style.transform = `translateY(${(1 - k) * 40}px)`; });
+    };
+  },
+  chat(sc, el) {
+    el.className = "scene dark";
+    el.style.background = "#140c0f";
+    const msgs = sc.messages || [];
+    el.innerHTML = `<div class="abs chat-head"><div class="avatar">${esc((sc.contact || "N")[0])}</div><div><div class="chat-name">${esc(sc.contact || "Cliente")}</div><div class="chat-status">últ. vez hoy a las 8:12 p. m.</div></div></div>
+      <div class="abs daypill">Hoy</div><div class="abs msgs"></div>`;
+    const box = el.querySelector(".msgs"), status = el.querySelector(".chat-status");
+    const items = msgs.map(m => {
+      const wrap = document.createElement("div");
+      wrap.style.display = "contents";
+      if (m.from !== "client") wrap.innerHTML = `<div class="ailabel">✦ Asistente IA</div>`;
+      const b = document.createElement("div");
+      b.className = "msg " + (m.from === "client" ? "in" : "out");
+      wrap.appendChild(b);
+      box.appendChild(wrap);
+      return { m, b, label: wrap.querySelector(".ailabel") };
+    });
+    // cada mensaje ocupa una parte de la escena
+    const slot = sc.dur / Math.max(1, msgs.length);
+    const time = sc.time || "2:47 a. m.";
+    return lt => {
+      let anyOut = false;
+      items.forEach((it, i) => {
+        const t0 = i * slot * 0.85 + 0.2, lt2 = lt - t0;
+        const show = lt2 > 0;
+        it.b.style.display = show ? "" : "none";
+        if (it.label) it.label.style.display = show ? "" : "none";
+        if (!show) return;
+        const k = back(lt2 / 0.35);
+        it.b.style.transform = `scale(${0.6 + 0.4 * k})`;
+        it.b.style.opacity = clamp(lt2 / 0.2);
+        it.b.style.transformOrigin = it.m.from === "client" ? "left top" : "right top";
+        if (it.m.from === "client") {
+          it.b.innerHTML = `${esc(it.m.text)}<span class="time">${esc(time)}</span>`;
+        } else {
+          anyOut = true;
+          const typed = lt2 < 0.6 ? null : it.m.text.slice(0, Math.floor((lt2 - 0.6) * 38));
+          it.b.innerHTML = typed === null
+            ? `<span class="typing">${[0, 1, 2].map(j => `<span style="opacity:${0.3 + 0.7 * Math.abs(Math.sin(lt2 * 7 + j))}"></span>`).join("")}</span>`
+            : `${esc(typed)}<span class="time">${esc(time)} ✓✓</span>`;
+        }
+      });
+      status.textContent = anyOut ? "● en línea" : "últ. vez hoy a las 8:12 p. m.";
+      status.className = "chat-status" + (anyOut ? " on" : "");
+    };
+  },
+  stat(sc, el) {
+    el.className = "scene dark";
+    const ticks = Array.from({ length: 60 }, (_, i) => {
+      const a = i * 6 * Math.PI / 180, r1 = 290, r2 = i % 5 ? 276 : 262;
+      return `<line x1="${300 + r1 * Math.sin(a)}" y1="${300 - r1 * Math.cos(a)}" x2="${300 + r2 * Math.sin(a)}" y2="${300 - r2 * Math.cos(a)}" stroke="rgba(255,255,255,${i % 5 ? .25 : .6})" stroke-width="${i % 5 ? 3 : 5}"/>`;
+    }).join("");
+    const big = String(sc.big || "24h"), m = big.match(/^([\d.,+%x]+)\s*(.*)$/);
+    el.innerHTML = `<div class="glow"></div><svg class="abs ring" viewBox="0 0 600 600">${ticks}<circle cx="300" cy="300" r="240" fill="none" stroke="var(--acc)" stroke-width="10" stroke-dasharray="1508" stroke-dashoffset="1508" stroke-linecap="round" transform="rotate(-90 300 300)"/></svg>
+      <div class="abs" style="left:390px;top:620px">${logoHTML(300)}</div>
+      <div class="abs statbig">${m ? `${esc(m[1])}<span class="serif">${esc(m[2])}</span>` : esc(big)}</div>
+      <div class="abs statlbl">${rich(sc.label || "")}</div>`;
+    const arc = el.querySelector("circle"), ring = el.querySelector(".ring"), bigEl = el.querySelector(".statbig"), lbl = el.querySelector(".statlbl"), lg = el.querySelector(".logo");
+    return lt => {
+      arc.setAttribute("stroke-dashoffset", 1508 * (1 - ease(lt / 1.4)));
+      ring.style.transform = `rotate(${lt * 8}deg)`;
+      const k = back((lt - 0.1) / 0.5); lg.style.transform = `scale(${k})`;
+      const k2 = ease((lt - 0.4) / 0.5); bigEl.style.opacity = k2; bigEl.style.transform = `translateY(${(1 - k2) * 50}px)`;
+      lbl.style.opacity = ease((lt - 0.7) / 0.5);
+    };
+  },
+  services(sc, el) {
+    el.className = "scene light";
+    const names = (sc.items || ["Sitio web", "Chat IA", "Agenda", "Llamadas", "WhatsApp"]).slice(0, 6);
+    const pos = [[110, 520], [710, 600], [120, 1010], [720, 1060], [420, 1240], [420, 330]];
+    const cx = 540, cy = 860;
+    el.innerHTML = `<div class="pinkglow" style="left:-60px;top:260px"></div><div class="abs svc-title">${rich(sc.heading || "Eso es")}</div>
+      <svg class="lines" viewBox="0 0 1080 1920"></svg><div class="abs" style="left:${cx - 120}px;top:${cy - 120}px">${logoHTML(240)}</div>`;
+    const svg = el.querySelector("svg");
+    const cards = names.map((n, i) => {
+      const [x, y] = pos[i];
+      const parts = n.split(" ");
+      const ttl = parts.length > 1 ? `${esc(parts.slice(0, -1).join(" "))} <b>${esc(parts.at(-1))}</b>` : `<b>${esc(n)}</b>`;
+      const c = document.createElement("div");
+      c.className = "abs card"; c.style.left = x + "px"; c.style.top = y + "px";
+      c.innerHTML = `<div class="bar r" style="width:70%;height:34px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:55%"></div><div class="ttl">${ttl}</div>`;
+      el.appendChild(c);
+      const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      ln.setAttribute("x1", cx); ln.setAttribute("y1", cy); ln.setAttribute("x2", x + 130); ln.setAttribute("y2", y + 110);
+      ln.setAttribute("stroke", "var(--acc)"); ln.setAttribute("stroke-width", "4"); ln.setAttribute("stroke-dasharray", "10 14"); ln.setAttribute("opacity", ".55");
+      svg.appendChild(ln);
+      return { c, ln };
+    });
+    const lg = el.querySelector(".logo"), ttl = el.querySelector(".svc-title");
+    return lt => {
+      lg.style.transform = `scale(${back(lt / 0.5)})`;
+      ttl.style.opacity = ease(lt / 0.4);
+      const step = Math.min(0.45, (sc.dur - 1) / names.length);
+      cards.forEach((o, i) => {
+        const k = back((lt - 0.4 - i * step) / 0.45);
+        o.c.style.opacity = clamp((lt - 0.4 - i * step) / 0.2);
+        o.c.style.transform = `scale(${0.5 + 0.5 * k}) translateY(${Math.sin(lt * 1.3 + i) * 8}px)`;
+        o.ln.style.opacity = clamp((lt - 0.4 - i * step) / 0.3) * 0.55;
+        o.ln.setAttribute("stroke-dashoffset", -lt * 40);
+      });
+    };
+  },
+  title(sc, el) {
+    el.className = "scene light";
+    el.innerHTML = `<div class="pinkglow" style="left:-60px;top:360px"></div><div class="abs headline" style="top:760px">${headlineHTML(sc.text || "", sc.accent_text)}</div>`;
+    const h = el.querySelector(".headline");
+    return lt => { const k = back(lt / 0.55); h.style.transform = `scale(${0.85 + 0.15 * k})`; h.style.opacity = clamp(lt / 0.3); };
+  },
+  profile(sc, el) {
+    el.className = "scene light";
+    const word = sc.dm_text || "Hola, quiero información";
+    el.innerHTML = `<div class="pinkglow" style="left:-60px;top:300px"></div>
+      <div class="abs pcard"><div class="prow">${logoHTML(150)}<div><div class="pname">${esc(S.brand)}</div><div class="phandle">${esc(S.handle)}</div></div></div>
+      <div class="pbio">${esc(sc.bio || S.tagline || "")}</div><div style="display:flex;gap:20px"><div class="pbtn" style="flex:1"></div><div class="pbtn msgbtn" style="flex:1;background:#f1e4e9;color:#1b1216">Mensaje</div></div></div>
+      <div class="abs cbox"><span class="ctext"></span><div class="send">➤</div></div>
+      <div class="abs notif"><div>${logoHTML(70)}</div><div><div class="t1">${esc(S.brand)} · mensaje directo</div><div class="t2">${esc(sc.dm || "¡Hola! Cuéntanos de tu negocio y te mostramos cómo funciona.")}</div></div></div>`;
+    const btn = el.querySelector(".pbtn"), ct = el.querySelector(".ctext"), nt = el.querySelector(".notif"), card = el.querySelector(".pcard");
+    return lt => {
+      const d = sc.dur;
+      card.style.opacity = ease(lt / 0.4); card.style.transform = `translateY(${(1 - ease(lt / 0.5)) * 60}px)`;
+      const followed = lt > d * 0.2;
+      btn.textContent = followed ? "Siguiendo ✓" : "Seguir";
+      btn.style.background = followed ? "#111" : "var(--acc)"; btn.style.color = "#fff";
+      const mb = el.querySelector(".msgbtn"), pressed = lt > d * 0.3;
+      mb.style.background = pressed ? "var(--acc)" : "#f1e4e9"; mb.style.color = pressed ? "#fff" : "#1b1216";
+      const tk = clamp((lt - d * 0.35) / (d * 0.2));
+      ct.textContent = word.slice(0, Math.ceil(tk * word.length)) + (tk > 0 && tk < 1 && Math.floor(lt * 3) % 2 ? "|" : "");
+      const nk = ease((lt - d * 0.65) / 0.4);
+      nt.style.opacity = nk; nt.style.transform = `translateY(${(nk - 1) * 160}px)`;
+    };
+  },
+  website(sc, el) {
+    el.className = "scene dark";
+    el.style.background = "radial-gradient(circle at 50% 30%, #3a0d18, #0e090b 70%)";
+    const url = sc.url || "tunegocio.itskert.com";
+    el.innerHTML = `<div class="abs browser"><div class="bbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url"><span class="u"></span></div></div>
+      <div class="hero" style="background-image:url('${sc.image || ""}');${sc.image ? "" : "background:linear-gradient(135deg,#E8113C,#5a0618)"}"><div class="h1">${esc(sc.site_title || "Tu negocio, en línea")}</div></div>
+      <div class="webbtns"><div class="webbtn" style="background:var(--acc);color:#fff">${esc(sc.button || "Reservar")}</div><div class="webbtn" style="background:#f3e9ed">WhatsApp</div></div>
+      <div style="padding:0 50px">${[80, 95, 60, 88].map(w => `<div class="bar" style="width:${w}%;height:22px;margin-top:22px"></div>`).join("")}</div></div>`;
+    const u = el.querySelector(".u"), parts = [...el.querySelectorAll(".hero,.webbtns,.browser .bar")], br = el.querySelector(".browser");
+    return lt => {
+      br.style.transform = `translateY(${(1 - ease(lt / 0.5)) * 120}px) scale(${0.96 + 0.04 * ease(lt / 0.5)})`;
+      u.textContent = url.slice(0, Math.floor(clamp((lt - 0.3) / 1.0) * url.length));
+      parts.forEach((p, i) => { const k = ease((lt - 1.3 - i * 0.18) / 0.4); p.style.opacity = k; p.style.transform = `translateY(${(1 - k) * 30}px)`; });
+    };
+  },
+  dashboard(sc, el) {
+    el.className = "scene dark";
+    el.style.background = "radial-gradient(circle at 50% 20%, #2c0a13, #0b0709 70%)";
+    const kp = (sc.kpis || [["128", "Pedidos hoy"], ["0", "Errores"], ["3 min", "Por reporte"]]).slice(0, 3);
+    const rows = (sc.rows || ["Inventario actualizado", "Factura #2041 enviada", "Reserva confirmada", "Stock bajo: aviso enviado"]).slice(0, 4);
+    const cols = [40, 62, 48, 80, 70, 92, 100];
+    el.innerHTML = `<div class="abs panel"><div style="font-weight:700;font-size:40px;margin-bottom:30px">${esc(sc.panel_title || "Panel de tu empresa")}</div>
+      <div class="kpis">${kp.map(k => `<div class="kpi"><div class="v" data-v="${esc(k[0])}">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join("")}</div>
+      <div class="chart">${cols.map(h => `<div class="col" data-h="${h}"></div>`).join("")}</div>
+      <div style="margin-top:30px">${rows.map(r => `<div class="row"><span>${esc(r)}</span><span class="pill">auto</span></div>`).join("")}</div></div>`;
+    const pnl = el.querySelector(".panel"), cs = [...el.querySelectorAll(".col")], rs = [...el.querySelectorAll(".row")], vs = [...el.querySelectorAll(".v")];
+    return lt => {
+      pnl.style.opacity = ease(lt / 0.4); pnl.style.transform = `translateY(${(1 - ease(lt / 0.5)) * 80}px)`;
+      cs.forEach((c, i) => c.style.height = (ease((lt - 0.5 - i * 0.1) / 0.6) * c.dataset.h) + "%");
+      rs.forEach((r, i) => { const k = ease((lt - 1.2 - i * 0.35) / 0.35); r.style.opacity = k; r.style.transform = `translateX(${(1 - k) * 40}px)`; });
+      vs.forEach(v => { const m = v.dataset.v.match(/^(\d+)(.*)$/); if (m) v.textContent = Math.round(+m[1] * ease((lt - 0.3) / 1.2)) + m[2]; });
+    };
+  },
+  cta(sc, el) {
+    el.className = "scene dark";
+    el.innerHTML = `<div class="glow" style="top:300px"></div><div class="abs" style="left:350px;top:620px">${logoHTML(380)}</div>
+      <div class="abs cta-handle">${esc(S.handle)}</div><div class="abs cta-tag">${esc(S.tagline || "")}</div>
+      <div class="abs cta-btn">${esc(sc.button || "Escríbenos por DM")}</div>
+      <div class="abs disclaimer">Negocios y conversaciones de ejemplo. Anuncio hecho con IA.</div>`;
+    const lg = el.querySelector(".logo"), h = el.querySelector(".cta-handle"), tg = el.querySelector(".cta-tag"), b = el.querySelector(".cta-btn");
+    return lt => {
+      lg.style.transform = `scale(${back(lt / 0.6)})`;
+      [h, tg].forEach((e, i) => { const k = ease((lt - 0.3 - i * 0.15) / 0.4); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 30}px)`; });
+      const kb = back((lt - 0.7) / 0.5); b.style.transform = `scale(${kb * (1 + 0.03 * Math.sin(lt * 5))})`; b.style.opacity = clamp((lt - 0.7) / 0.2);
+    };
+  },
+};
+
+// construir escenas
+const scenes = S.scenes.map((sc, i) => {
+  sc.index = i; sc.dur = sc.end - sc.start;
+  const el = document.createElement("div");
+  stage.appendChild(el);
+  const fn = (builders[sc.type] || builders.photo)(sc, el);
+  return { sc, el, fn };
+});
+
+// subtítulos: bloques de hasta ~6 palabras
+const cap = document.getElementById("cap");
+const chunks = [];
+S.scenes.forEach(sc => {
+  let cur = [];
+  (sc.words || []).forEach((w, i) => {
+    cur.push(w);
+    const endPunct = /[.!?…,;:]$/.test(w.w);
+    if (cur.length >= 6 || (endPunct && cur.length >= 3) || i === sc.words.length - 1) { chunks.push({ words: cur, light: sc.type === "title" || sc.type === "services" || sc.type === "profile", sc }); cur = []; }
+  });
+});
+chunks.forEach((c, i) => {
+  c.start = c.words[0].start;
+  const next = chunks[i + 1];
+  c.end = next && next.sc === c.sc ? next.words[0].start : Math.min(c.sc.end, c.words.at(-1).end + 0.6);
+});
+
+window.seek = t => {
+  scenes.forEach(o => {
+    const on = t >= o.sc.start && t < o.sc.end;
+    o.el.style.display = on ? "block" : "none";
+    if (on) o.fn(t - o.sc.start);
+  });
+  const c = chunks.find(c => t >= c.start && t < c.end);
+  if (!c || c.sc.hide_captions) { cap.innerHTML = ""; }
+  else {
+    cap.className = (c.light ? "onlight" : "ondark") + (c.sc.type === "cta" || c.sc.type === "stat" ? " low" : "");
+    cap.innerHTML = c.words.map(w => {
+      const k = clamp((t - w.start + 0.05) / 0.12);
+      return `<span class="w${w.hl ? " hl" : ""}" style="opacity:${k};transform:translateY(${(1 - k) * 12}px)">${esc(w.w)}</span>`;
+    }).join(" ");
+  }
+  // fundido al final
+  document.getElementById("fade").style.opacity = clamp((t - (S.duration - 0.35)) / 0.35);
+};
+window.READY = true;
+</script>
+</body>
+</html>

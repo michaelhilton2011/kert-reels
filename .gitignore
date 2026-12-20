@@ -3,3 +3,4 @@ _media/
 __pycache__/
 *.pyc
 .env
+reels/render/_work/

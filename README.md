@@ -1,7 +1,9 @@
 # Kert Reels
 
-Un reel diario por cuenta (Team Kert, KertAgents, KertWebs, KertSystems). Gemini escribe el guion,
-Edge TTS pone la voz (español neutro, es-MX) y FFmpeg arma el video. Un solo bot de Telegram manda
+Un reel diario por cuenta (Team Kert, KertAgents, KertWebs, KertSystems). Gemini escribe un guion por escenas,
+Edge TTS pone la voz (español neutro, es-MX), Pexels da las fotos y las escenas (chats, web, panel, perfil) se animan
+en HTML (`reels/render/template.html`) y se graban cuadro por cuadro con Chrome + FFmpeg.
+Logo: pon `assets/logo.png` (o `assets/logo-<cuenta>.png`). Un solo bot de Telegram manda
 el borrador de cada cuenta con botones: ✅ Publicar, ✏️ Pedir cambios, 🔁 Otro tema, ⏭️ Saltar hoy.
 **Nada se publica en Instagram sin tocar ✅.**
 
@@ -17,6 +19,7 @@ el borrador de cada cuenta con botones: ✅ Publicar, ✏️ Pedir cambios, 🔁
 | Secreto | De dónde sale |
 |---|---|
 | `GEMINI_API_KEY` | aistudio.google.com/apikey |
+| `PEXELS_API_KEY` | pexels.com/api (gratis), fotos de stock para las escenas |
 | `TG_TOKEN` | @BotFather → /newbot |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare → API Tokens → plantilla "Edit Cloudflare Workers" |
 | `IG_TOKEN_*` (mismos sufijos) | App de Meta → API de Instagram con inicio de sesión con Instagram → Generar token |

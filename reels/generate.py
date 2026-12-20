@@ -61,8 +61,9 @@ def write_script(brand: dict, recent_topics: list[str], feedback: str | None = N
         for model in GEMINI_MODELS:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model.strip()}:generateContent"
             try:
-                r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=90)
-                r.raise_for_status()
+                r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip()}, timeout=90)
+                if r.status_code >= 400:
+                    raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
                 text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 break
             except Exception as e:  # modelo saturado o retirado: probar el siguiente

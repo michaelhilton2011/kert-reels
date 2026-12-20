@@ -6,6 +6,7 @@ import random
 import subprocess
 import tempfile
 import textwrap
+import time
 from pathlib import Path
 
 import requests
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
 FONT_BOLD = os.environ.get("FONT_BOLD", str(ROOT / "assets" / "Montserrat-ExtraBold.ttf"))
 FONT_REG = os.environ.get("FONT_REG", str(ROOT / "assets" / "Montserrat-SemiBold.ttf"))
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODELS = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite,gemini-3.5-flash,gemini-flash-latest").split(",")
 
 PROMPT = """Eres guionista de reels de Instagram para la marca {name} ({handle}).
 Sobre la marca: {about}
@@ -51,14 +52,28 @@ def write_script(brand: dict, recent_topics: list[str], feedback: str | None = N
         name=brand["name"], handle=brand["handle"], about=brand["about"], goal=brand["goal"],
         cta=brand["cta"], recent=", ".join(recent_topics[-20:]) or "ninguno", feedback=fb,
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
     }
-    r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120)
-    r.raise_for_status()
-    text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    last = None
+    for attempt in range(3):
+        for model in GEMINI_MODELS:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model.strip()}:generateContent"
+            try:
+                r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=90)
+                r.raise_for_status()
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                break
+            except Exception as e:  # modelo saturado o retirado: probar el siguiente
+                last = e
+                print(f"Gemini {model} falló: {e}", flush=True)
+        else:
+            time.sleep(10 * (attempt + 1))
+            continue
+        break
+    else:
+        raise RuntimeError(f"Gemini no respondió: {last}")
     data = json.loads(text)
     assert isinstance(data.get("lines"), list) and 3 <= len(data["lines"]) <= 9, data
     return data

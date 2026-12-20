@@ -1,0 +1,49 @@
+name: Configurar Worker y bot
+
+# Despliega el Worker de Cloudflare con sus secretos y apunta el bot de Telegram a él.
+# Correr cada vez que cambie worker/, el token del bot, GH_PAT o config.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["worker/**", "config.json", ".github/workflows/setup.yml"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer config
+        id: cfg
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+        run: |
+          echo "account=$(jq -r .cloudflare_account_id config.json)" >> $GITHUB_OUTPUT
+          echo "owner=$(jq -r .owner_chat_id config.json)" >> $GITHUB_OUTPUT
+          echo "url=$(jq -r .worker_url config.json)" >> $GITHUB_OUTPUT
+          S=$(printf '%s' "$TG_TOKEN" | sha256sum | cut -c1-48)
+          echo "::add-mask::$S"
+          echo "secret=$S" >> $GITHUB_OUTPUT
+      - name: Desplegar Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ steps.cfg.outputs.account }}
+          workingDirectory: worker
+          command: deploy --var OWNER_CHAT_ID:${{ steps.cfg.outputs.owner || 'none' }} --var GH_REPO:${{ github.repository }}
+          secrets: |
+            TG_TOKEN
+            GH_PAT
+            WEBHOOK_SECRET
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          WEBHOOK_SECRET: ${{ steps.cfg.outputs.secret }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests && python -m reels.setup_webhooks
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          WORKER_URL: ${{ steps.cfg.outputs.url }}
+          WEBHOOK_SECRET: ${{ steps.cfg.outputs.secret }}

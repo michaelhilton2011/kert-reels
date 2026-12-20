@@ -17,14 +17,14 @@ el borrador de cada cuenta con botones: ✅ Publicar, ✏️ Pedir cambios, 🔁
 | Secreto | De dónde sale |
 |---|---|
 | `GEMINI_API_KEY` | aistudio.google.com/apikey |
-| `OWNER_CHAT_ID` | El bot te lo dice al mandarle /start |
 | `TG_TOKEN` | @BotFather → /newbot |
-| `WEBHOOK_SECRET` | Texto aleatorio, el mismo en el Worker |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → API Tokens → plantilla "Edit Cloudflare Workers" |
 | `IG_TOKEN_*` (mismos sufijos) | App de Meta → API de Instagram con inicio de sesión con Instagram → Generar token |
-| `GH_PAT` | Token fine-grained de GitHub con "Secrets: read and write" en este repo |
+| `GH_PAT` | Token fine-grained de GitHub solo para este repo: Contents y Secrets en "Read and write" |
 
 ## Ajustes
 - Marcas, voz, color y enfoque: `brands.json`.
 - Diseño del video: `reels/generate.py`.
 - Comandos del bot: `/nuevo <cuenta> [idea]`. Para cambios, responde al video o toca ✏️.
-- `OWNER_CHAT_ID` puede ser tu chat privado o un grupo (el bot te dice el id con /id).
+- `config.json`: `owner_chat_id` (tu chat o un grupo; el bot te dice el id con /start o /id), URL del Worker y cuenta de Cloudflare.
+- El workflow "Configurar Worker y bot" despliega `worker/` y conecta el bot; corre solo al cambiar esos archivos.

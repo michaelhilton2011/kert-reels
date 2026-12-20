@@ -13,7 +13,6 @@ on:
 
 env:
     GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-    OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
     GH_PAT: ${{ secrets.GH_PAT }}
     MEDIA_REPO: ${{ github.repository }}
     TG_TOKEN: ${{ secrets.TG_TOKEN }}
